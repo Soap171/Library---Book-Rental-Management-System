@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rental Confirmation</title>
+  </head>
+  <body style="margin: 0; padding: 24px; background-color: #f8fafc; font-family: Arial, sans-serif; color: #1e293b;">
+    <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+      <div style="background: #1d4ed8; color: #ffffff; padding: 20px 24px;">
+        <h2 style="margin: 0; font-size: 20px;">Library &amp; Book Rental</h2>
+        <p style="margin: 4px 0 0; font-size: 13px; opacity: 0.9;">Rental Confirmation Receipt</p>
+      </div>
+
+      <div style="padding: 24px;">
+        <p style="margin-top: 0;">Hi <strong>{{userName}}</strong>,</p>
+        <p>Thank you for renting with us! Your rental order has been confirmed.</p>
+
+        <div style="background: #f1f5f9; padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 14px;">
+          <div><strong>Order ID:</strong> {{orderId}}</div>
+          <div><strong>Rental Date:</strong> {{orderDate}}</div>
+          <div><strong>Due Date:</strong> {{dueDate}}</div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
+          <thead>
+            <tr style="background: #f8fafc;">
+              <th style="padding: 10px; border: 1px solid #e2e8f0; text-align: left;">Book Title</th>
+              <th style="padding: 10px; border: 1px solid #e2e8f0; text-align: left;">Format</th>
+              <th style="padding: 10px; border: 1px solid #e2e8f0; text-align: center;">Qty</th>
+              <th style="padding: 10px; border: 1px solid #e2e8f0; text-align: right;">Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{itemRows}}
+          </tbody>
+        </table>
+
+        <p style="font-size: 16px; text-align: right; margin-top: 16px;">
+          <strong>Total Rental Fee: ${{totalFee}}</strong>
+        </p>
+
+        <p style="font-size: 13px; color: #64748b; margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+          Please return your rented books on or before <strong>{{dueDate}}</strong>.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
